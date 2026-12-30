@@ -1,4 +1,4 @@
-from app import greet
+from main import greet
 
 
 def test_greet():
