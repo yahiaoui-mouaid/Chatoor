@@ -23,4 +23,5 @@ jobs:
         run: flake8 git/
 
       - name: Run tests with pytest
+        working-directory: git
         run: pytest
