@@ -6,7 +6,8 @@ from pydantic import BaseModel, HttpUrl
 
 app = FastAPI()
 
-# In-memory storage: {short_code: original_url}, no Data Base needed for this challenge
+# In-memory storage: {short_code: original_url}, 
+# no Data Base needed for this challenge
 url_store: dict[str, str] = {}
 
 ALPHABET = string.ascii_letters + string.digits
@@ -39,4 +40,3 @@ def redirect_to_url(short_code: str):
     if not original_url:
         raise HTTPException(status_code=404, detail="Short URL not found")
     return RedirectResponse(url=original_url, status_code=307)
-
